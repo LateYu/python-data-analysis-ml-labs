@@ -1,22 +1,31 @@
+"""读取模拟成绩表，导出数学成绩达到 60 分的学生名单。"""
+
 from pathlib import Path
 
 import pandas as pd
 
-# 使用脚本所在目录定位数据，不依赖 PyCharm 的工作目录
-ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data"
-OUT = Path(__file__).resolve().parent / "outputs"
-OUT.mkdir(exist_ok=True)
+PROJECT_DIR = Path(__file__).resolve().parent
+OUTPUT_DIR = PROJECT_DIR / "outputs"
 
-# read_excel 将 Excel 表格读取为 DataFrame（二维表格）
-df = pd.read_excel(DATA / "scores.xlsx")
-# head 默认查看前5行；shape 返回行数和列数
-print(df.head())
-print("行列数：", df.shape)
-print("列名：", df.columns.tolist())
-print("数据类型：", df.dtypes)
-# 双层方括号选取多列，条件筛选只保留数学及格的行
-print(df[["姓名", "数学"]].head())
-passed = df[df["数学"] >= 60]
-print("数学及格人数：", len(passed))
-passed.to_excel(OUT / "数学及格名单.xlsx", index=False)
+
+def main():
+    # 用脚本所在的目录找文件，从仓库根目录运行也能找到成绩表。
+    scores = pd.read_excel(PROJECT_DIR / "data" / "scores.xlsx")
+
+    print(scores.head())
+    print("行列数：", scores.shape)
+    print("列名：", scores.columns.tolist())
+    print("数据类型：", scores.dtypes)
+    print(scores[["姓名", "数学"]].head())
+
+    # 每一行都会得到一个 True 或 False。只保留条件为 True 的行。
+    passed_math = scores["数学"] >= 60
+    passing_students = scores[passed_math]
+    print("数学及格人数：", len(passing_students))
+
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    passing_students.to_excel(OUTPUT_DIR / "数学及格名单.xlsx", index=False)
+
+
+if __name__ == "__main__":
+    main()
