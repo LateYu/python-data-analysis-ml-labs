@@ -1,0 +1,17 @@
+.DS_Store
+.idea/
+.vscode/
+.venv/
+__pycache__/
+*.py[cod]
+*.joblib
+*.pkl
+*.zip
+*.log
+.env
+**/outputs/*.xlsx
+**/outputs/selected.csv
+**/outputs/clean_ratings.csv
+**/outputs/ranking.csv
+**/outputs/genre.csv
+05-titanic-prediction/data/*.csv
